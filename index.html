@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mimoza Brunch & Drunch | ميموزا برانش</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts (Playfair Display for elegance, Cairo for readability) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mimoza: '#FFD700',       /* أصفر ميموزا نابض بالحياة */
+                        mimozaDark: '#E5C100',
+                        mint: '#98FF98',         /* أخضر نعناعي منعش */
+                        cream: '#FFFDD0',        /* أبيض كريمي دافئ للخلفية */
+                        charcoal: '#36454F',     /* رمادي داكن (فحمي) للنصوص */
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Cairo', sans-serif; background-color: #FFFDD0; color: #36454F; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+
+        .active-lang { background-color: #FFD700; color: #36454F; }
+        .lang-btn:not(.active-lang) { color: #36454F; opacity: 0.6; }
+        .lang-btn:not(.active-lang):hover { opacity: 1; background: rgba(255, 215, 0, 0.1); }
+
+        html[dir="ltr"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) { --tw-space-x-reverse: 0; }
+        html[dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) { --tw-space-x-reverse: 1; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #FFFDD0; }
+        ::-webkit-scrollbar-thumb { background: #FFD700; border-radius: 5px; }
+
+        /* Animations */
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(255, 215, 0, 0.3); }
+
+        .float-slow { animation: float 6s ease-in-out infinite; }
+        .float-fast { animation: float 4s ease-in-out infinite; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Hero Pattern */
+        .hero-bg {
+            background-color: #FFFDD0;
+            background-image: radial-gradient(#FFD700 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .map-container iframe {
+             border-radius: 1rem;
+             width: 100%;
+             height: 400px;
+             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        #menu-modal.hidden { display: none; }
+        #menu-modal:not(.hidden) { display: flex; }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            transform: translateY(100px);
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+        }
+        .toast.show { transform: translateY(0); }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-mimoza selection:text-charcoal">
+
+    <!-- Full Menu Modal -->
+    <div id="menu-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-charcoal/90 backdrop-blur-md">
+        <div class="bg-cream w-full max-w-4xl max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl relative flex flex-col">
+            <button onclick="toggleMenuModal()" class="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center text-charcoal hover:bg-mimoza transition z-10">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="p-8 border-b border-mimoza/20 text-center">
+                <h2 class="text-3xl font-serif font-black text-charcoal" data-i18n="menu_modal_title">منيو ميموزا الكامل</h2>
+                <div class="w-16 h-1 bg-mimoza mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <div class="overflow-y-auto p-6 md:p-10 flex-grow">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Additional Item 1 -->
+                    <div class="flex gap-4 items-center">
+                        <img src="assets/images/5915496244363071549_121.jpg" class="w-24 h-24 rounded-2xl object-cover shadow-md">
+                        <div>
+                            <h4 class="font-bold text-charcoal text-lg" data-i18n="menu_extra1_title">أفوكادو توست</h4>
+                            <p class="text-gray-500 text-sm" data-i18n="menu_extra1_desc">خبز الحبوب الكاملة مع الأفوكادو والبيض بوشيه.</p>
+                        </div>
+                    </div>
+                    <!-- Additional Item 2 -->
+                    <div class="flex gap-4 items-center">
+                        <img src="assets/images/5915496244363071553_121.jpg" class="w-24 h-24 rounded-2xl object-cover shadow-md">
+                        <div>
+                            <h4 class="font-bold text-charcoal text-lg" data-i18n="menu_extra2_title">آيسد لاتيه</h4>
+                            <p class="text-gray-500 text-sm" data-i18n="menu_extra2_desc">قهوة باردة ومنعشة مع الحليب الكريمي.</p>
+                        </div>
+                    </div>
+                    <!-- Additional Item 3 -->
+                    <div class="flex gap-4 items-center">
+                        <img src="assets/images/5915496244363071555_121.jpg" class="w-24 h-24 rounded-2xl object-cover shadow-md">
+                        <div>
+                            <h4 class="font-bold text-charcoal text-lg" data-i18n="menu_extra3_title">بانكيك الفواكه</h4>
+                            <p class="text-gray-500 text-sm" data-i18n="menu_extra3_desc">طبقات من البانكيك الهش مع الفواكه الموسمية.</p>
+                        </div>
+                    </div>
+                    <!-- Additional Item 4 -->
+                    <div class="flex gap-4 items-center">
+                        <img src="assets/images/5915496244363071556_121.jpg" class="w-24 h-24 rounded-2xl object-cover shadow-md">
+                        <div>
+                            <h4 class="font-bold text-charcoal text-lg" data-i18n="menu_extra4_title">عصير برتقال طازج</h4>
+                            <p class="text-gray-500 text-sm" data-i18n="menu_extra4_desc">طبيعي 100% لبداية يوم مليئة بالحيوية.</p>
+                        </div>
+                    </div>
+                    <!-- Additional Item 5 -->
+                    <div class="flex gap-4 items-center">
+                        <img src="assets/images/5915496244363071557_121.jpg" class="w-24 h-24 rounded-2xl object-cover shadow-md">
+                        <div>
+                            <h4 class="font-bold text-charcoal text-lg" data-i18n="menu_extra5_title">ساندوتش دجاج مشوي</h4>
+                            <p class="text-gray-500 text-sm" data-i18n="menu_extra5_desc">صدر دجاج متبل مع صوص ميموزا الخاص.</p>
+                        </div>
+                    </div>
+                    <!-- Additional Item 6 -->
+                    <div class="flex gap-4 items-center">
+                        <img src="assets/images/5915496244363071558_121.jpg" class="w-24 h-24 rounded-2xl object-cover shadow-md">
+                        <div>
+                            <h4 class="font-bold text-charcoal text-lg" data-i18n="menu_extra6_title">سلطة كينوا</h4>
+                            <p class="text-gray-500 text-sm" data-i18n="menu_extra6_desc">خيار صحي غني بالبروتين والنكهات الرائعة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-charcoal text-white text-center">
+                <p class="text-sm opacity-80" data-i18n="menu_modal_footer">* تتوفر المزيد من الخيارات الموسمية عند زيارتنا</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Toast -->
+    <div id="booking-toast" class="toast bg-mint text-charcoal px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 border border-charcoal/10 font-bold">
+        <div class="w-10 h-10 bg-white/50 rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-check text-green-700"></i>
+        </div>
+        <span data-i18n="book_success">تم استلام طلب الحجز بنجاح! نراكم قريباً.</span>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass shadow-sm py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <img src="assets/images/5915496244363071545_121.jpg" alt="Mimoza Logo" class="h-12 w-auto rounded-full shadow-md border-2 border-mimoza">
+                    <span class="font-serif text-2xl font-bold tracking-wide text-charcoal">Mimoza <span class="text-mimoza">Brunch</span></span>
+                </div>
+
+                <!-- Links -->
+                <div class="hidden lg:flex space-x-6 space-x-reverse font-bold text-charcoal">
+                    <a href="#home" class="hover:text-mimoza transition" data-i18n="nav_home">الرئيسية</a>
+                    <a href="#menu" class="hover:text-mimoza transition" data-i18n="nav_menu">المنيو</a>
+                    <a href="#vibe" class="hover:text-mimoza transition" data-i18n="nav_vibe">الأجواء</a>
+                    <a href="#location" class="hover:text-mimoza transition" data-i18n="nav_location">موقعنا</a>
+                </div>
+
+                <!-- Language Switcher & Action -->
+                <div class="flex items-center gap-4">
+                    <div class="hidden sm:flex bg-charcoal/5 rounded-full p-1 border border-charcoal/10">
+                        <button onclick="switchLang('ar')" class="px-3 py-1 rounded-full text-xs font-bold transition-all lang-btn active-lang" id="lang-ar">AR</button>
+                        <button onclick="switchLang('en')" class="px-3 py-1 rounded-full text-xs font-bold transition-all lang-btn" id="lang-en">EN</button>
+                        <button onclick="switchLang('fr')" class="px-3 py-1 rounded-full text-xs font-bold transition-all lang-btn" id="lang-fr">FR</button>
+                    </div>
+                    <a href="#book" class="bg-mimoza text-charcoal px-4 lg:px-6 py-2 rounded-full font-bold hover:bg-mimozaDark transition shadow-lg flex items-center gap-2 hover-lift whitespace-nowrap text-sm lg:text-base">
+                        <i class="fa-regular fa-calendar-check"></i> <span data-i18n="nav_book">احجز طاولة</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden hero-bg min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col lg:flex-row items-center gap-12">
+
+            <!-- Text Content -->
+            <div class="lg:w-1/2 text-center lg:text-right mt-10 lg:mt-0 z-20">
+                <div class="inline-block bg-white text-mimozaDark font-bold px-4 py-1 rounded-full mb-6 text-sm shadow-sm border border-mimoza/20">
+                    <i class="fa-solid fa-sun me-2"></i> <span data-i18n="hero_badge">صباحك أجمل مع ميموزا</span>
+                </div>
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-serif font-black mb-6 leading-tight text-charcoal">
+                    Brunch & Drunch <br> <span class="text-mimoza italic" data-i18n="hero_title_span">بلمسة مختلفة</span>
+                </h1>
+                <p class="text-gray-600 text-lg mb-10 max-w-lg mx-auto lg:mx-0 font-medium leading-relaxed" data-i18n="hero_desc">
+                    استمتع بأشهى أطباق البرانش والقهوة المختصة في أجواء مريحة وعصرية. المكان المثالي لبداية يومك أو لقضاء وقت ممتع مع الأصدقاء.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#menu" class="bg-charcoal text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-800 transition shadow-xl flex items-center justify-center gap-2 hover-lift">
+                        <i class="fa-solid fa-utensils"></i> <span data-i18n="hero_btn_menu">تصفح المنيو</span>
+                    </a>
+                    <a href="#location" class="bg-white border-2 border-mimoza text-charcoal px-8 py-4 rounded-full font-bold text-lg hover:bg-mimoza transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-map-location-dot"></i> <span data-i18n="hero_btn_visit">زورنا اليوم</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Images (Vibe) -->
+            <div class="lg:w-1/2 relative flex justify-center h-[400px] md:h-[500px] w-full mt-12 lg:mt-0">
+                <!-- Decorative Blobs -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[400px] h-[300px] md:h-[400px] bg-mimoza/30 rounded-full blur-3xl -z-10 animate-pulse"></div>
+                <div class="absolute top-0 right-10 w-32 md:w-40 h-32 md:h-40 bg-mint/40 rounded-full blur-2xl -z-10"></div>
+
+                <!-- Floating Images -->
+                <img src="assets/images/5915496244363071549_121.jpg" alt="Mimoza Dish" class="absolute top-10 right-0 w-48 md:w-64 h-48 md:h-64 object-cover rounded-3xl shadow-2xl border-4 border-white float-slow z-20 rotate-6">
+                <img src="assets/images/5915496244363071548_121.jpg" alt="Mimoza Atmosphere" class="absolute bottom-10 left-10 w-40 md:w-56 h-40 md:h-56 object-cover rounded-full shadow-2xl border-4 border-mimoza float-fast z-10 -rotate-6">
+                <img src="assets/images/5915496244363071553_121.jpg" alt="Coffee" class="absolute top-1/2 left-0 transform -translate-y-1/2 w-36 md:w-48 h-36 md:h-48 object-cover rounded-2xl shadow-xl border-4 border-white float-slow z-30 rotate-12">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Menu Highlights Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-black text-charcoal mb-4" data-i18n="menu_title">أطباق تخطف الحواس</h2>
+                <p class="text-gray-500 font-medium max-w-2xl mx-auto" data-i18n="menu_desc">من البانكيك الهش إلى أطباق البيض المبتكرة، كل طبق يحكي قصة نكهة.</p>
+                <div class="w-24 h-1 bg-mimoza mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Menu Item 1 -->
+                <div class="bg-cream rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 group hover-lift border border-mimoza/20">
+                    <div class="overflow-hidden rounded-2xl h-64 mb-4 relative">
+                        <img src="assets/images/5915496244363071546_121.jpg" alt="Brunch Dish" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-3 right-3 bg-white text-charcoal text-xs font-bold px-3 py-1 rounded-full shadow-md" data-i18n="menu_item1_tag">لذيذ</div>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="text-2xl font-bold text-charcoal mb-2" data-i18n="menu_item1_title">فرينش توست ميموزا</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-i18n="menu_item1_desc">خبز بريوش محمص مع الفواكه الطازجة وصوص الميبل الغني.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2 -->
+                <div class="bg-cream rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 group hover-lift border border-mimoza/20 mt-0 lg:mt-8">
+                    <div class="overflow-hidden rounded-2xl h-64 mb-4 relative">
+                        <img src="assets/images/5915496244363071550_121.jpg" alt="Specialty Coffee" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    </div>
+                    <div class="px-2">
+                        <h3 class="text-2xl font-bold text-charcoal mb-2" data-i18n="menu_item2_title">قهوة مختصة</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-i18n="menu_item2_desc">نحضر قهوتنا بعناية لتناسب ذوقك، سواء كنت تفضل الإسبريسو أو المشروبات الباردة.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 3 -->
+                <div class="bg-cream rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all duration-300 group hover-lift border border-mimoza/20">
+                    <div class="overflow-hidden rounded-2xl h-64 mb-4 relative">
+                        <img src="assets/images/5915496244363071554_121.jpg" alt="Eggs Benedict" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-3 right-3 bg-mimoza text-charcoal text-xs font-bold px-3 py-1 rounded-full shadow-md" data-i18n="menu_item3_tag">الأكثر طلباً</div>
+                    </div>
+                    <div class="px-2">
+                        <h3 class="text-2xl font-bold text-charcoal mb-2" data-i18n="menu_item3_title">إيجز بينيديكت</h3>
+                        <p class="text-gray-600 text-sm mb-4" data-i18n="menu_item3_desc">بيض بوشيه مثالي على خبز المافن مع صوص الهولنديز الغني.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-12">
+                 <button onclick="toggleMenuModal()" class="bg-white border-2 border-charcoal text-charcoal px-8 py-3 rounded-full font-bold hover:bg-charcoal hover:text-white transition" data-i18n="menu_btn_full">عرض المنيو الكامل</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Vibe Section -->
+    <section id="vibe" class="py-20 bg-charcoal text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('assets/images/5915496244363071552_121.jpg')] bg-cover bg-center opacity-20 filter blur-sm"></div>
+        <div class="absolute inset-0 bg-charcoal/80"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center gap-12">
+
+            <div class="md:w-1/2">
+                <h2 class="text-4xl md:text-5xl font-serif font-black text-mimoza mb-6" data-i18n="vibe_title">أجواء لا تُنسى</h2>
+                <p class="text-gray-300 leading-relaxed text-lg mb-6" data-i18n="vibe_desc">
+                    في Mimoza، نحن لا نقدم الطعام فقط، بل نقدم "تجربة". ديكور عصري، إضاءة طبيعية مريحة، وموسيقى هادئة تجعل من كل زيارة ذكرى جميلة.
+                </p>
+                <div class="flex gap-4">
+                     <img src="assets/images/5915496244363071547_121.jpg" alt="Interior Details" class="w-1/2 h-40 object-cover rounded-2xl shadow-lg border-2 border-mimoza/50">
+                     <img src="assets/images/5915496244363071551_121.jpg" alt="Food Setup" class="w-1/2 h-40 object-cover rounded-2xl shadow-lg border-2 border-mimoza/50 mt-8">
+                </div>
+            </div>
+
+            <div class="md:w-1/2 w-full">
+                <!-- Book a Table Form -->
+                <div id="book" class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 shadow-2xl">
+                    <h3 class="text-2xl font-bold text-white mb-6 text-center"><span data-i18n="book_title">احجز طاولتك الآن</span> <i class="fa-solid fa-glass-cheers text-mimoza ms-2"></i></h3>
+                    <form class="space-y-4">
+                        <input type="text" data-i18n-placeholder="book_name_ph" placeholder="الاسم الكريم" class="w-full bg-white/20 border border-white/30 rounded-xl px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-mimoza transition">
+                        <div class="flex gap-4">
+                            <input type="date" class="w-1/2 bg-white/20 border border-white/30 rounded-xl px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-mimoza transition">
+                            <input type="time" class="w-1/2 bg-white/20 border border-white/30 rounded-xl px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-mimoza transition">
+                        </div>
+                        <select class="w-full bg-white/20 border border-white/30 rounded-xl px-4 py-3 text-white placeholder-gray-300 focus:outline-none focus:border-mimoza transition appearance-none">
+                            <option value="" class="text-charcoal" data-i18n="book_count_ph">عدد الأشخاص</option>
+                            <option value="2" class="text-charcoal" data-i18n="book_count_2">شخصين</option>
+                            <option value="4" class="text-charcoal" data-i18n="book_count_4">4 أشخاص</option>
+                            <option value="6+" class="text-charcoal" data-i18n="book_count_6">6 أشخاص فأكثر</option>
+                        </select>
+                        <button type="button" onclick="handleBooking(event)" class="w-full bg-mimoza text-charcoal font-bold py-4 rounded-xl hover:bg-mimozaDark transition shadow-lg mt-4" data-i18n="book_btn">تأكيد الحجز</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Location & Contact Section -->
+    <section id="location" class="py-20 bg-cream relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif font-black text-charcoal mb-4" data-i18n="loc_title">نحن في انتظارك</h2>
+                <p class="text-gray-500 font-medium" data-i18n="loc_desc">خطط لزيارتك القادمة بكل سهولة.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 items-stretch">
+
+                <!-- Contact Info -->
+                <div class="lg:w-1/3 bg-white p-8 rounded-3xl shadow-xl border border-mimoza/20 w-full flex flex-col justify-between">
+                    <div class="flex items-center gap-4 mb-8 pb-8 border-b border-gray-100">
+                        <div class="w-12 h-12 bg-mimoza/20 rounded-full flex items-center justify-center text-mimozaDark text-xl">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal" data-i18n="loc_addr_label">العنوان</h4>
+                            <p class="text-sm text-gray-500 mt-1">Mimoza Brunch & Drunch</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 mb-8 pb-8 border-b border-gray-100">
+                        <div class="w-12 h-12 bg-mimoza/20 rounded-full flex items-center justify-center text-mimozaDark text-xl">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal" data-i18n="loc_hours_label">ساعات العمل</h4>
+                            <p class="text-sm text-gray-500 mt-1" data-i18n="loc_hours_val">يومياً: 8:00 صباحاً - 4:00 مساءً</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-mimoza/20 rounded-full flex items-center justify-center text-mimozaDark text-xl">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-charcoal" data-i18n="loc_follow_label">تابعنا</h4>
+                            <a href="https://www.instagram.com/mimoza_brunch/" target="_blank" class="text-sm text-mimozaDark hover:underline mt-1 block">@mimoza_brunch</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map -->
+                <div class="lg:w-2/3 w-full map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3249.256224322434!2d-0.6272835244199995!3d35.70337313004381!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7e89000bce96e1%3A0x39369bdfd730ad2!2sMimosa%20Brunch%20%26%20Drunch!5e0!3m2!1sen!2sdz!4v1720000000000!5m2!1sen!2sdz" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Visual Showcase / Gallery -->
+    <section class="py-10 bg-cream overflow-hidden">
+        <div class="flex gap-4 animate-scroll whitespace-nowrap">
+            <img src="assets/images/5915496244363071559_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071560_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071547_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071551_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071552_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071548_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <!-- Duplicate for infinite effect -->
+            <img src="assets/images/5915496244363071559_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071560_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071547_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071551_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071552_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+            <img src="assets/images/5915496244363071548_121.jpg" class="w-64 h-64 rounded-3xl object-cover shadow-lg">
+        </div>
+    </section>
+
+    <style>
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-1 * (256px * 6 + 16px * 6))); }
+        }
+        html[dir="ltr"] .animate-scroll {
+            animation: scroll 30s linear infinite;
+            display: flex;
+            width: max-content;
+        }
+        html[dir="rtl"] .animate-scroll {
+            animation: scroll-rtl 30s linear infinite;
+            display: flex;
+            width: max-content;
+        }
+        @keyframes scroll-rtl {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(256px * 6 + 16px * 6)); }
+        }
+    </style>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal pt-12 pb-6 border-t-4 border-mimoza text-white">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <img src="assets/images/5915496244363071545_121.jpg" alt="Mimoza Logo" class="h-16 w-auto rounded-full mx-auto mb-6 border-2 border-mimoza">
+            <h3 class="text-2xl font-serif font-bold text-mimoza mb-4">Mimoza Brunch</h3>
+            <p class="text-gray-400 mb-8 max-w-md mx-auto" data-i18n="footer_desc">المكان الذي تلتقي فيه النكهات الرائعة بالأجواء الساحرة.</p>
+
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-mimoza hover:text-charcoal transition"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/mimoza_brunch/" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-mimoza hover:text-charcoal transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-mimoza hover:text-charcoal transition"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+
+            <p class="text-gray-500 text-sm border-t border-gray-700 pt-6">
+                <span data-i18n="footer_copy">&copy; 2024 Mimoza Brunch & Drunch. جميع الحقوق محفوظة.</span> | <span data-i18n="footer_dev">تصميم وتطوير</span> <span class="text-mimoza font-bold">عمر الفاروق</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href') === '#') return;
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Multi-language System
+        const translations = {
+            ar: {
+                nav_home: "الرئيسية", nav_menu: "المنيو", nav_vibe: "الأجواء", nav_location: "موقعنا", nav_book: "احجز طاولة",
+                hero_badge: "صباحك أجمل مع ميموزا", hero_title_span: "بلمسة مختلفة",
+                hero_desc: "استمتع بأشهى أطباق البرانش والقهوة المختصة في أجواء مريحة وعصرية. المكان المثالي لبداية يومك أو لقضاء وقت ممتع مع الأصدقاء.",
+                hero_btn_menu: "تصفح المنيو", hero_btn_visit: "زورنا اليوم",
+                menu_title: "أطباق تخطف الحواس", menu_desc: "من البانكيك الهش إلى أطباق البيض المبتكرة، كل طبق يحكي قصة نكهة.",
+                menu_item1_tag: "لذيذ", menu_item1_title: "فرينش توست ميموزا", menu_item1_desc: "خبز بريوش محمص مع الفواكه الطازجة وصوص الميبل الغني.",
+                menu_item2_title: "قهوة مختصة", menu_item2_desc: "نحضر قهوتنا بعناية لتناسب ذوقك، سواء كنت تفضل الإسبريسو أو المشروبات الباردة.",
+                menu_item3_tag: "الأكثر طلباً", menu_item3_title: "إيجز بينيديكت", menu_item3_desc: "بيض بوشيه مثالي على خبز المافن مع صوص الهولنديز الغني.",
+                menu_btn_full: "عرض المنيو الكامل",
+                vibe_title: "أجواء لا تُنسى", vibe_desc: "في Mimoza، نحن لا نقدم الطعام فقط، بل نقدم \"تجربة\". ديكور عصري، إضاءة طبيعية مريحة، وموسيقى هادئة تجعل من كل زيارة ذكرى جميلة.",
+                book_title: "احجز طاولتك الآن", book_name_ph: "الاسم الكريم", book_count_ph: "عدد الأشخاص", book_count_2: "شخصين", book_count_4: "4 أشخاص", book_count_6: "6 أشخاص فأكثر", book_btn: "تأكيد الحجز",
+                loc_title: "نحن في انتظارك", loc_desc: "خطط لزيارتك القادمة بكل سهولة.",
+                loc_addr_label: "العنوان", loc_hours_label: "ساعات العمل", loc_hours_val: "يومياً: 8:00 صباحاً - 4:00 مساءً", loc_follow_label: "تابعنا",
+                footer_desc: "المكان الذي تلتقي فيه النكهات الرائعة بالأجواء الساحرة.",
+                footer_copy: "© 2024 Mimoza Brunch & Drunch. جميع الحقوق محفوظة.", footer_dev: "تصميم وتطوير",
+                menu_modal_title: "منيو ميموزا الكامل",
+                menu_extra1_title: "أفوكادو توست", menu_extra1_desc: "خبز الحبوب الكاملة مع الأفوكادو والبيض بوشيه.",
+                menu_extra2_title: "آيسد لاتيه", menu_extra2_desc: "قهوة باردة ومنعشة مع الحليب الكريمي.",
+                menu_extra3_title: "بانكيك الفواكه", menu_extra3_desc: "طبقات من البانكيك الهش مع الفواكه الموسمية.",
+                menu_extra4_title: "عصير برتقال طازج", menu_extra4_desc: "طبيعي 100% لبداية يوم مليئة بالحيوية.",
+                menu_extra5_title: "ساندوتش دجاج مشوي", menu_extra5_desc: "صدر دجاج متبل مع صوص ميموزا الخاص.",
+                menu_extra6_title: "سلطة كينوا", menu_extra6_desc: "خيار صحي غني بالبروتين والنكهات الرائعة.",
+                menu_modal_footer: "* تتوفر المزيد من الخيارات الموسمية عند زيارتنا",
+                book_success: "تم استلام طلب الحجز بنجاح! نراكم قريباً."
+            },
+            en: {
+                nav_home: "Home", nav_menu: "Menu", nav_vibe: "Vibe", nav_location: "Location", nav_book: "Book a Table",
+                hero_badge: "Your morning is better with Mimoza", hero_title_span: "with a twist",
+                hero_desc: "Enjoy the most delicious brunch dishes and specialty coffee in a cozy and modern atmosphere. The perfect place to start your day or spend quality time with friends.",
+                hero_btn_menu: "Explore Menu", hero_btn_visit: "Visit Us Today",
+                menu_title: "Dishes that Captivate the Senses", menu_desc: "From fluffy pancakes to innovative egg dishes, every plate tells a story of flavor.",
+                menu_item1_tag: "Delicious", menu_item1_title: "Mimoza French Toast", menu_item1_desc: "Toasted brioche bread with fresh fruits and rich maple syrup.",
+                menu_item2_title: "Specialty Coffee", menu_item2_desc: "We prepare our coffee with care to suit your taste, whether you prefer espresso or cold brews.",
+                menu_item3_tag: "Best Seller", menu_item3_title: "Eggs Benedict", menu_item3_desc: "Perfect poached eggs on muffin bread with rich hollandaise sauce.",
+                menu_btn_full: "View Full Menu",
+                vibe_title: "Unforgettable Atmosphere", vibe_desc: "At Mimoza, we don't just serve food, we offer an \"experience\". Modern decor, comfortable natural lighting, and calm music make every visit a beautiful memory.",
+                book_title: "Book Your Table Now", book_name_ph: "Full Name", book_count_ph: "Number of People", book_count_2: "2 People", book_count_4: "4 People", book_count_6: "6+ People", book_btn: "Confirm Reservation",
+                loc_title: "We Are Waiting For You", loc_desc: "Plan your next visit with ease.",
+                loc_addr_label: "Address", loc_hours_label: "Opening Hours", loc_hours_val: "Daily: 8:00 AM - 4:00 PM", loc_follow_label: "Follow Us",
+                footer_desc: "The place where great flavors meet charming vibes.",
+                footer_copy: "© 2024 Mimoza Brunch & Drunch. All rights reserved.", footer_dev: "Design & Development",
+                menu_modal_title: "Mimoza Full Menu",
+                menu_extra1_title: "Avocado Toast", menu_extra1_desc: "Whole grain bread with avocado and poached egg.",
+                menu_extra2_title: "Iced Latte", menu_extra2_desc: "Cold and refreshing coffee with creamy milk.",
+                menu_extra3_title: "Fruit Pancakes", menu_extra3_desc: "Layers of fluffy pancakes with seasonal fruits.",
+                menu_extra4_title: "Fresh Orange Juice", menu_extra4_desc: "100% natural for a vibrant start to your day.",
+                menu_extra5_title: "Grilled Chicken Sandwich", menu_extra5_desc: "Marinated chicken breast with special Mimoza sauce.",
+                menu_extra6_title: "Quinoa Salad", menu_extra6_desc: "Healthy option rich in protein and great flavors.",
+                menu_modal_footer: "* More seasonal options available upon visit",
+                book_success: "Booking request received successfully! See you soon."
+            },
+            fr: {
+                nav_home: "Accueil", nav_menu: "Menu", nav_vibe: "Ambiance", nav_location: "Localisation", nav_book: "Réserver",
+                hero_badge: "Votre matinée est plus belle avec Mimoza", hero_title_span: "avec une touche",
+                hero_desc: "Savourez les plus délicieux plats de brunch et du café de spécialité dans une atmosphère chaleureuse et moderne. L'endroit idéal pour commencer votre journée ou passer du bon temps entre amis.",
+                hero_btn_menu: "Explorer le Menu", hero_btn_visit: "Visitez-nous Aujourd'hui",
+                menu_title: "Des Plats qui Captivent les Sens", menu_desc: "Des pancakes moelleux aux plats d'œufs innovants, chaque assiette raconte une histoire de saveur.",
+                menu_item1_tag: "Délicieux", menu_item1_title: "French Toast Mimoza", menu_item1_desc: "Pain brioché grillé avec des fruits frais et du sirop d'érable riche.",
+                menu_item2_title: "Café de Spécialité", menu_item2_desc: "Nous préparons notre café avec soin pour s'adapter à votre goût, que vous préfériez l'espresso ou les infusions froides.",
+                menu_item3_tag: "Meilleure Vente", menu_item3_title: "Œufs Bénédicte", menu_item3_desc: "Œufs pochés parfaits sur du pain muffin avec une riche sauce hollandaise.",
+                menu_btn_full: "Voir le Menu Complet",
+                vibe_title: "Atmosphère Inoubliable", vibe_desc: "Chez Mimoza, nous ne servons pas seulement de la nourriture, nous offrons une \"expérience\". Décor moderne, éclairage naturel confortable et musique calme font de chaque visite un beau souvenir.",
+                book_title: "Réservez Votre Table Maintenant", book_name_ph: "Nom Complet", book_count_ph: "Nombre de Personnes", book_count_2: "2 Personnes", book_count_4: "4 Personnes", book_count_6: "6+ Personnes", book_btn: "Confirmer la Réservation",
+                loc_title: "Nous Vous Attendons", loc_desc: "Planifiez votre prochaine visite en toute simplicité.",
+                loc_addr_label: "Adresse", loc_hours_label: "Heures d'Ouverture", loc_hours_val: "Tous les jours: 8h00 - 16h00", loc_follow_label: "Suivez-nous",
+                footer_desc: "L'endroit où les grandes saveurs rencontrent des ondes charmantes.",
+                footer_copy: "© 2024 Mimoza Brunch & Drunch. Tous droits réservés.", footer_dev: "Design & Development",
+                menu_modal_title: "Menu Complet Mimoza",
+                menu_extra1_title: "Toast à l'Avocat", menu_extra1_desc: "Pain complet avec avocat et œuf poché.",
+                menu_extra2_title: "Iced Latte", menu_extra2_desc: "Café froid et rafraîchissant avec du lait crémeux.",
+                menu_extra3_title: "Pancakes aux Fruits", menu_extra3_desc: "Couches de pancakes moelleux avec des fruits de saison.",
+                menu_extra4_title: "Jus d'Orange Frais", menu_extra4_desc: "100% naturel pour un début de journée plein de vitalité.",
+                menu_extra5_title: "Sandwich au Poulet Grillé", menu_extra5_desc: "Blanc de poulet mariné avec sauce spéciale Mimoza.",
+                menu_extra6_title: "Salade de Quinoa", menu_extra6_desc: "Option saine riche en protéines et en saveurs.",
+                menu_modal_footer: "* Plus d'options saisonnières disponibles lors de votre visite",
+                book_success: "Demande de réservation reçue avec succès ! À bientôt."
+            }
+        };
+
+        function toggleMenuModal() {
+            const modal = document.getElementById('menu-modal');
+            modal.classList.toggle('hidden');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            const toast = document.getElementById('booking-toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+
+            // Clear form (optional)
+            e.target.closest('form').reset();
+        }
+
+        function switchLang(lang) {
+            // Update attributes
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+            // Update text content
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    el.placeholder = translations[lang][key];
+                }
+            });
+
+            // Update active button state
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active-lang'));
+            document.getElementById(`lang-${lang}`).classList.add('active-lang');
+
+            // Adjust font if needed
+            if (lang === 'ar') {
+                document.body.style.fontFamily = "'Cairo', sans-serif";
+            } else {
+                document.body.style.fontFamily = "'sans-serif'";
+            }
+
+            // Update Map Language
+            const mapIframe = document.querySelector('.map-container iframe');
+            if (mapIframe) {
+                let src = mapIframe.src;
+                src = src.replace(/!3m2!1s[a-z]{2}!2s[a-z]{2}/, `!3m2!1s${lang}!2sdz`);
+                mapIframe.src = src;
+            }
+        }
+    </script>
+</body>
+</html>
